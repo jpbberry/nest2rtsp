@@ -40,16 +40,16 @@ camera connection.
 
 Set these environment variables on the container:
 
-| Variable | Required | Default | Description |
-|---|---:|---|---|
-| `CLIENT_ID` | Yes | — | Google OAuth 2.0 client ID. |
-| `CLIENT_SECRET` | Yes | — | Google OAuth 2.0 client secret. |
-| `PROJECT_ID` | Yes | — | Google Device Access project ID. |
-| `REFRESH_TOKEN` | Yes | — | OAuth refresh token authorized for the `sdm.service` scope. |
-| `DEVICE_ID` | Yes | — | Device ID from the SDM device resource name. |
-| `RTSP_ADDRESS` | No | `:8554` | RTSP listen address inside the container. |
-| `ICE_PORT_MIN` | No | `50000` | First local UDP port available for WebRTC ICE. |
-| `ICE_PORT_MAX` | No | `50100` | Last local UDP port available for WebRTC ICE. |
+| Variable        | Required | Default | Description                                                 |
+| --------------- | -------: | ------- | ----------------------------------------------------------- |
+| `CLIENT_ID`     |      Yes | —       | Google OAuth 2.0 client ID.                                 |
+| `CLIENT_SECRET` |      Yes | —       | Google OAuth 2.0 client secret.                             |
+| `PROJECT_ID`    |      Yes | —       | Google Device Access project ID.                            |
+| `REFRESH_TOKEN` |      Yes | —       | OAuth refresh token authorized for the `sdm.service` scope. |
+| `DEVICE_ID`     |      Yes | —       | Device ID from the SDM device resource name.                |
+| `RTSP_ADDRESS`  |       No | `:8554` | RTSP listen address inside the container.                   |
+| `ICE_PORT_MIN`  |       No | `50000` | First local UDP port available for WebRTC ICE.              |
+| `ICE_PORT_MAX`  |       No | `50100` | Last local UDP port available for WebRTC ICE.               |
 
 The RTSP path is `/camera`, so the default stream URL is
 `rtsp://<host>:8554/camera`. RTSP clients should use RTP interleaved over TCP
@@ -137,8 +137,6 @@ spec:
       labels:
         app.kubernetes.io/name: nest2rtsp
     spec:
-      hostNetwork: true
-      dnsPolicy: ClusterFirstWithHostNet
       containers:
         - name: nest2rtsp
           image: ghcr.io/jpbberry/nest2rtsp:v1.0.0
@@ -150,15 +148,6 @@ spec:
             - name: rtsp
               containerPort: 8554
               protocol: TCP
-          securityContext:
-            runAsNonRoot: true
-            runAsUser: 100
-            runAsGroup: 101
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities:
-              drop:
-                - ALL
 ---
 apiVersion: v1
 kind: Service
